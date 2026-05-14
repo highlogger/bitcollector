@@ -1,13 +1,14 @@
 "use client";
 
 import { useGlobalContext } from "@/context/GlobalContext";
-import { ArrowLeft, Trash2, Tag, ChevronRight, SlidersHorizontal, ArrowUpDown, LayoutGrid, ShieldCheck, Box, FolderHeart } from "lucide-react";
+import { ArrowLeft, Trash2, Tag, ChevronRight, SlidersHorizontal, ArrowUpDown, LayoutGrid, ShieldCheck, Box, FolderHeart, TrendingUp, TrendingDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import clsx from "clsx";
+import { generateMockMarketData } from "@/utils/marketData";
 
 const TYPE_ICONS: Record<string, any> = {
   Graded: ShieldCheck,
@@ -51,7 +52,17 @@ export default function CollectionDetailPage() {
   };
 
   const Icon = TYPE_ICONS[collection.type || "Mixed"] || LayoutGrid;
-  const totalValue = collection.items.reduce((sum, item) => sum + (item.estimatedValue || 0), 0);
+  
+  const portfolioStats = collection.items.reduce((acc, item) => {
+    const market = generateMockMarketData(item.name, item.grade || "Raw");
+    acc.totalValue += market.marketValue;
+    acc.totalTrend += market.trendPercentage * (market.isPositive ? 1 : -1);
+    acc.itemCount++;
+    return acc;
+  }, { totalValue: 0, totalTrend: 0, itemCount: 0 });
+
+  const averageTrend = portfolioStats.itemCount > 0 ? (portfolioStats.totalTrend / portfolioStats.itemCount).toFixed(1) : "0.0";
+  const isPortfolioPositive = Number(averageTrend) >= 0;
 
   return (
     <div className="flex flex-col w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 mb-20">
@@ -91,9 +102,17 @@ export default function CollectionDetailPage() {
             <div className="w-px h-8 bg-[#EAEAEA]"></div>
             <div className="flex flex-col">
                <span className="text-[#AAAAAA] font-bold uppercase tracking-wider text-[10px]">Tahmini Değer</span>
-               <span className="text-[#4DAD5B] font-nunito font-black text-xl">
-                 {totalValue > 0 ? `₺${totalValue.toLocaleString('tr-TR')}` : 'Belirsiz'}
-               </span>
+               <div className="flex items-end gap-2">
+                 <span className="text-[#111111] font-nunito font-black text-xl">
+                   {portfolioStats.totalValue > 0 ? `₺${portfolioStats.totalValue.toLocaleString('tr-TR')}` : 'Belirsiz'}
+                 </span>
+                 {portfolioStats.itemCount > 0 && (
+                   <span className={clsx("font-inter font-bold text-[10px] mb-1 flex items-center gap-1", isPortfolioPositive ? "text-[#4DAD5B]" : "text-[#E3350D]")}>
+                     {isPortfolioPositive ? <TrendingUp className="w-3 h-3"/> : <TrendingDown className="w-3 h-3"/>}
+                     {isPortfolioPositive ? "+" : ""}{averageTrend}%
+                   </span>
+                 )}
+               </div>
             </div>
          </div>
 
@@ -139,9 +158,20 @@ export default function CollectionDetailPage() {
                  <div className="mt-auto flex flex-col gap-3">
                     <div className="flex flex-col">
                        <span className="font-inter text-[#AAAAAA] text-[9px] uppercase font-bold tracking-wider mb-0.5">Tahmini Değer</span>
-                       <span className="font-nunito font-black text-base text-[#111111]">
-                         {item.estimatedValue ? `₺${item.estimatedValue.toLocaleString('tr-TR')}` : item.price}
-                       </span>
+                       {(() => {
+                          const itemMarket = generateMockMarketData(item.name, item.grade || "Raw");
+                          return (
+                            <div className="flex items-center justify-between">
+                              <span className="font-nunito font-black text-base text-[#111111]">
+                                {itemMarket.marketValueFormatted}
+                              </span>
+                              <span className={clsx("font-inter font-bold text-[10px] flex items-center gap-0.5", itemMarket.isPositive ? "text-[#4DAD5B]" : "text-[#E3350D]")}>
+                                {itemMarket.isPositive ? <TrendingUp className="w-3 h-3"/> : <TrendingDown className="w-3 h-3"/>}
+                                {itemMarket.isPositive ? "+" : ""}{itemMarket.trendPercentage}%
+                              </span>
+                            </div>
+                          );
+                       })()}
                     </div>
                     
                     <button 

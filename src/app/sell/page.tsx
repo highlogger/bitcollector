@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import clsx from "clsx";
 import { toast } from "sonner";
+import { generateMockMarketData } from "@/utils/marketData";
 
 export default function SellPage() {
   const [selectedOption, setSelectedOption] = useState<'cash' | 'credit'>('credit');
@@ -20,9 +21,12 @@ export default function SellPage() {
     setTimeout(() => {
       setIsLoading(false);
       setStep(prev => prev + 1);
-      toast.success(step === 1 ? "Kart seçildi, fotoğrafları yükleyin." : "Teklif hazırlandı!");
-    }, 1000);
+      toast.success(step === 1 ? "Kart seçildi, fotoğrafları yükleyin." : "Piyasa analizi tamamlandı, teklif hazırlandı!");
+    }, step === 2 ? 2500 : 1000);
   };
+
+  const marketData = generateMockMarketData("Charizard", "Raw");
+
 
   const handleComplete = () => {
     setIsLoading(true);
@@ -153,22 +157,38 @@ export default function SellPage() {
                       disabled={isLoading}
                       className="w-full bg-[#111111] text-white py-4 rounded-full font-nunito font-bold text-lg hover:bg-[#FF6B00] transition-colors disabled:opacity-50"
                     >
-                      {isLoading ? "İnceleniyor..." : "Devam Et"}
+                      {isLoading ? "Piyasa Verileri Analiz Ediliyor..." : "Devam Et"}
                     </button>
                  </div>
                )}
 
                {step === 3 && (
                  <div className="flex flex-col gap-4 animate-in slide-in-from-right duration-300">
-                   <div className="flex items-center gap-6 mb-6 border-b border-[#F5F5F7] pb-8">
-                      <div className="w-20 h-28 relative bg-[#F5F5F7] rounded-xl border border-[#EAEAEA] p-2 premium-shadow">
+                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-2 border-b border-[#F5F5F7] pb-6">
+                      <div className="w-20 h-28 relative bg-[#F5F5F7] rounded-xl border border-[#EAEAEA] p-2 premium-shadow shrink-0">
                          <Image src="https://images.pokemontcg.io/base1/4_hires.png" alt="Charizard" fill className="object-contain mix-blend-multiply" />
                       </div>
-                      <div>
+                      <div className="flex flex-col w-full">
                         <h4 className="font-nunito font-black text-2xl text-[#111111] mb-1">Charizard</h4>
-                        <p className="font-inter text-[#666666] text-sm mb-3">Base Set • Holo Rare • NM Durum</p>
-                        <div className="bg-[#F5F5F7] text-[#111111] px-3 py-1 rounded-md w-fit font-inter font-bold text-xs border border-[#EAEAEA]">
-                          Tahmini Piyasa: ₺9.500
+                        <p className="font-inter text-[#666666] text-sm mb-4">Base Set • Holo Rare • NM Durum</p>
+                        
+                        {/* Market Data Simulation Card */}
+                        <div className="bg-[#FAFAFA] border border-[#EAEAEA] rounded-xl p-4 w-full flex flex-col gap-3">
+                           <div className="flex items-center justify-between">
+                              <span className="font-inter text-xs text-[#666666] font-bold uppercase tracking-wider">Piyasa Değeri</span>
+                              <span className="font-nunito font-black text-xl text-[#111111]">{marketData.marketValueFormatted}</span>
+                           </div>
+                           <div className="h-px w-full bg-[#EAEAEA]"></div>
+                           <div className="flex items-center justify-between">
+                              <span className="font-inter text-xs text-[#666666]">Talep Seviyesi</span>
+                              <span className={clsx("font-inter font-bold text-xs px-2 py-1 rounded-md uppercase", marketData.demandLevel.includes("Yüksek") ? "bg-[#4DAD5B]/10 text-[#4DAD5B]" : "bg-[#FFB800]/10 text-[#FFB800]")}>
+                                {marketData.demandLevel}
+                              </span>
+                           </div>
+                           <div className="flex items-center justify-between">
+                              <span className="font-inter text-xs text-[#666666]">Son Satış</span>
+                              <span className="font-inter font-bold text-xs text-[#111111]">{marketData.lastSoldDate}</span>
+                           </div>
                         </div>
                       </div>
                    </div>

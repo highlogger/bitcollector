@@ -3,7 +3,7 @@
 import { PokemonCard } from "@/components/cards/PokemonCard";
 import { 
   ShieldCheck, ArrowUpRight, ArrowDownRight, Share, Heart,
-  ShoppingCart, ChevronRight, CheckCircle2, TrendingUp, Eye, Star, Clock, Gavel, 
+  ShoppingCart, ChevronRight, CheckCircle2, TrendingUp, TrendingDown, Eye, Star, Clock, Gavel, 
   ArrowRightLeft, AlertCircle, History
 } from "lucide-react";
 import Image from "next/image";
@@ -14,6 +14,7 @@ import clsx from "clsx";
 import { useGlobalContext } from "@/context/GlobalContext";
 import { toast } from "sonner";
 import { LiveAuctionChat } from "@/components/auction/LiveAuctionChat";
+import { generateMockMarketData } from "@/utils/marketData";
 
 // --- DUMMY DATA ---
 const PRODUCT = {
@@ -266,6 +267,7 @@ function DirectSaleLayout() {
 // --- LAYOUT B: AUCTION (DYNAMIC, URGENT, COMPETITIVE) ---
 function AuctionLayout() {
   const [bidAmount, setBidAmount] = useState("46000");
+  const marketData = generateMockMarketData(PRODUCT.name, PRODUCT.grade);
 
   const handleBid = () => {
     if (parseInt(bidAmount) < 46000) {
@@ -323,7 +325,13 @@ function AuctionLayout() {
                      
                      <div className="relative z-10 flex items-end gap-4 mb-6">
                         <span className="font-nunito font-black text-4xl sm:text-5xl text-[#111111]">{PRODUCT.price}</span>
-                        <span className="font-inter font-bold text-[#666666] text-sm mb-2">{BID_HISTORY.length} Teklif</span>
+                        <div className="flex flex-col gap-1 mb-2">
+                           <span className="font-inter font-bold text-[#666666] text-sm">{BID_HISTORY.length} Teklif</span>
+                           <span className={clsx("font-inter font-bold text-[10px] flex items-center gap-1 uppercase tracking-wider", marketData.isPositive ? "text-[#4DAD5B]" : "text-[#E3350D]")}>
+                             {marketData.isPositive ? <TrendingUp className="w-3 h-3"/> : <TrendingDown className="w-3 h-3"/>}
+                             {marketData.isPositive ? "+" : ""}{marketData.trendPercentage}% (Tahmini Piyasa)
+                           </span>
+                        </div>
                      </div>
 
                      {/* Bidding Input & Button (Hidden on Mobile, sticky bottom used instead) */}

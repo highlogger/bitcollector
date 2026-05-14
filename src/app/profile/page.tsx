@@ -7,11 +7,12 @@ import { PokemonCard } from "@/components/cards/PokemonCard";
 import { useGlobalContext } from "@/context/GlobalContext";
 import { 
   Settings, Package, Heart, ChevronRight, MapPin, CreditCard, ShieldCheck, 
-  Wallet, TrendingUp, Star, ArrowUpRight, FolderHeart, Box, Tag, LayoutGrid, BookOpen, Gift, Users, Copy, CheckCircle2, AlertCircle, Smartphone
+  Wallet, TrendingUp, TrendingDown, Star, ArrowUpRight, FolderHeart, Box, Tag, LayoutGrid, BookOpen, Gift, Users, Copy, CheckCircle2, AlertCircle, Smartphone
 } from "lucide-react";
 import { toast } from "sonner";
 import clsx from "clsx";
 import { CollectionType } from "@/context/GlobalContext";
+import { generateMockMarketData } from "@/utils/marketData";
 
 const TYPE_ICONS: Record<string, any> = {
   Graded: ShieldCheck,
@@ -60,6 +61,20 @@ export default function ProfilePage() {
   if (!user) return null; // or loading skeleton
 
   const favoriteCardsData = ALL_CARDS.filter(c => favorites.includes(c.id));
+
+  // PORTFOLIO CALCULATION
+  const portfolioStats = collections.reduce((acc, col) => {
+    col.items.forEach(item => {
+      const market = generateMockMarketData(item.name, item.condition || "Raw");
+      acc.totalValue += market.marketValue;
+      acc.totalTrend += market.trendPercentage * (market.isPositive ? 1 : -1);
+      acc.itemCount++;
+    });
+    return acc;
+  }, { totalValue: 0, totalTrend: 0, itemCount: 0 });
+
+  const averageTrend = portfolioStats.itemCount > 0 ? (portfolioStats.totalTrend / portfolioStats.itemCount).toFixed(1) : "0.0";
+  const isPortfolioPositive = Number(averageTrend) >= 0;
 
   return (
     <div className="flex flex-col w-full min-h-screen bg-[#FAFAFA] pb-32 pt-6">
@@ -143,10 +158,20 @@ export default function ProfilePage() {
                <span className="font-nunito font-black text-2xl text-[#111111] mb-1">{collections.length}</span>
                <span className="font-inter text-[#666666] text-xs font-bold uppercase tracking-wider">Klasör (Binder)</span>
             </div>
-            <div className="bg-white rounded-[24px] p-6 border border-[#EAEAEA] flex flex-col col-span-2 sm:col-span-1">
-               <TrendingUp className="w-6 h-6 text-[#AAAAAA] mb-4" />
-               <span className="font-nunito font-black text-2xl text-[#111111] mb-1">Hesaplanıyor</span>
-               <span className="font-inter text-[#666666] text-xs font-bold uppercase tracking-wider">Koleksiyon Değeri</span>
+            <div className="bg-white rounded-[24px] p-6 border border-[#EAEAEA] flex flex-col col-span-2 sm:col-span-1 relative overflow-hidden group">
+               <div className={clsx("absolute top-0 right-0 w-32 h-32 rounded-full blur-[40px] pointer-events-none transition-colors", isPortfolioPositive ? "bg-[#4DAD5B]/5" : "bg-[#E3350D]/5")}></div>
+               <div className="flex items-center justify-between mb-4 relative z-10">
+                  {isPortfolioPositive ? <TrendingUp className="w-6 h-6 text-[#4DAD5B]" /> : <TrendingDown className="w-6 h-6 text-[#E3350D]" />}
+                  {portfolioStats.itemCount > 0 && (
+                     <div className={clsx("font-inter font-bold text-[10px] px-2 py-1 rounded-md uppercase tracking-wider", isPortfolioPositive ? "bg-[#4DAD5B]/10 text-[#4DAD5B]" : "bg-[#E3350D]/10 text-[#E3350D]")}>
+                        {isPortfolioPositive ? "+" : ""}{averageTrend}% (30 Gün)
+                     </div>
+                  )}
+               </div>
+               <span className="font-nunito font-black text-2xl text-[#111111] mb-1 relative z-10">
+                 {portfolioStats.totalValue > 0 ? `₺${portfolioStats.totalValue.toLocaleString('tr-TR')}` : "₺0"}
+               </span>
+               <span className="font-inter text-[#666666] text-xs font-bold uppercase tracking-wider relative z-10">Koleksiyon Değeri</span>
             </div>
          </div>
 
