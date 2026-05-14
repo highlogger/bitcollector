@@ -49,23 +49,31 @@ export default function ProfilePage() {
   const [otpCode, setOtpCode] = useState("");
   const [isCopied, setIsCopied] = useState(false);
   
-  const { user, collections, favorites, toggleFavorite, verifyPhone } = useGlobalContext();
+  const { user, isAuthLoading, collections, favorites, toggleFavorite, verifyPhone } = useGlobalContext();
   
   // Protect route
   useEffect(() => {
-    if (!user) {
+    if (!isAuthLoading && !user) {
       router.push("/login");
     }
-  }, [user, router]);
+  }, [user, isAuthLoading, router]);
 
-  if (!user) return null; // or loading skeleton
+  if (isAuthLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#FAFAFA]">
+        <div className="w-8 h-8 border-4 border-[#111111] border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  if (!user) return null;
 
   const favoriteCardsData = ALL_CARDS.filter(c => favorites.includes(c.id));
 
   // PORTFOLIO CALCULATION
   const portfolioStats = collections.reduce((acc, col) => {
     col.items.forEach(item => {
-      const market = generateMockMarketData(item.name, item.condition || "Raw");
+      const market = generateMockMarketData(item.name, item.grade || "Raw");
       acc.totalValue += market.marketValue;
       acc.totalTrend += market.trendPercentage * (market.isPositive ? 1 : -1);
       acc.itemCount++;
@@ -107,9 +115,9 @@ export default function ProfilePage() {
 
             {/* User Info */}
             <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left z-10">
-               <div className="flex items-center gap-3 mb-2">
-                 <h1 className="font-nunito font-black text-3xl sm:text-4xl text-[#111111]">CollectorX</h1>
-                 <span className="bg-[#111111]/5 text-[#111111] px-3 py-1 rounded-full font-inter font-bold text-xs uppercase tracking-wider">
+               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 mb-2">
+                 <h1 className="font-nunito font-black text-3xl sm:text-4xl text-[#111111] break-words max-w-full">CollectorX</h1>
+                 <span className="bg-[#111111]/5 text-[#111111] px-3 py-1 rounded-full font-inter font-bold text-xs uppercase tracking-wider whitespace-nowrap">
                    Seviye 12
                  </span>
                </div>
@@ -125,7 +133,7 @@ export default function ProfilePage() {
                <span className="font-inter font-bold text-[#666666] text-xs uppercase tracking-wider mb-2 flex items-center gap-2">
                  <Wallet className="w-4 h-4" /> Bakiye
                </span>
-               <span className="font-nunito font-black text-4xl text-[#FF6B00] mb-2">₺{user.balance.toLocaleString('tr-TR')}</span>
+               <span className="font-nunito font-black text-3xl sm:text-4xl text-[#FF6B00] mb-2 break-all sm:break-normal">₺{user.balance.toLocaleString('tr-TR')}</span>
                
                {user.pendingBonus && user.pendingBonus > 0 && !user.phoneVerified ? (
                   <button 
@@ -213,8 +221,8 @@ export default function ProfilePage() {
                                <div className="w-10 h-10 rounded-full bg-[#F5F5F7] flex items-center justify-center text-[#111111] border border-[#EAEAEA]">
                                  <Package className="w-5 h-5" />
                                </div>
-                               <div className="flex flex-col">
-                                 <span className="font-nunito font-bold text-lg text-[#111111]">{order.item}</span>
+                               <div className="flex flex-col min-w-0">
+                                 <span className="font-nunito font-bold text-base sm:text-lg text-[#111111] truncate">{order.item}</span>
                                  <span className="font-inter font-bold text-[10px] text-[#666666] uppercase tracking-wider">{order.id} • {order.date}</span>
                                </div>
                              </div>

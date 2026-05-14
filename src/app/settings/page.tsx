@@ -352,9 +352,9 @@ export default function SettingsPage() {
                              </div>
 
                              <div className="flex items-center justify-between mt-2 bg-[#F5F5F7] rounded-xl p-3 relative z-10">
-                               <div className="flex flex-col">
+                               <div className="flex flex-col overflow-hidden min-w-0 mr-2">
                                  <span className="font-inter text-[#AAAAAA] text-[10px] uppercase tracking-wider font-bold mb-1">TR IBAN</span>
-                                 <span className="font-inter font-medium text-[#111111] text-sm tracking-wide">TR12 3456 7890 0000 0000 0000 00</span>
+                                 <span className="font-inter font-medium text-[#111111] text-sm tracking-wide break-all sm:break-normal">{`TR12 3456 7890 0000 0000 0000 00`}</span>
                                </div>
                                <div className="flex items-center gap-2">
                                  <button onClick={() => handleCopy("TR123456789000000000000000")} className="p-2 hover:bg-white rounded-lg transition-colors text-[#666666] hover:text-[#111111]">

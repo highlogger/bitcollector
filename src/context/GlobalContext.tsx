@@ -56,6 +56,7 @@ export interface Collection {
 interface GlobalContextType {
   // Auth
   user: User | null;
+  isAuthLoading: boolean;
   login: (userData: User) => void;
   logout: () => void;
   verifyPhone: (code: string) => void;
@@ -98,12 +99,13 @@ interface GlobalContextType {
 const GlobalContext = createContext<GlobalContextType | undefined>(undefined);
 
 import { useRouter } from "next/navigation";
+import { createClient } from "@/utils/supabase/client";
 
 export function GlobalProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
-  // We use local state to simulate backend/localStorage persistence
   const [user, setUser] = useState<User | null>(null);
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [collections, setCollections] = useState<Collection[]>([]);
@@ -118,13 +120,61 @@ export function GlobalProvider({ children }: { children: React.ReactNode }) {
   // Cart Drawer State
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  // Load from localStorage on mount (Simulated Persistence)
+  const supabase = createClient();
+
+  // Supabase Auth Integration
   useEffect(() => {
-    const storedUser = localStorage.getItem("bc_user");
+    const initAuth = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.user) {
+          // Temporarily mock the user profile data using session data
+          // In Phase 2, we will fetch this from the 'profiles' table
+          setUser({
+            id: session.user.id,
+            username: session.user.user_metadata?.username || session.user.email?.split('@')[0] || "Collector",
+            email: session.user.email || "",
+            level: 1,
+            balance: 0,
+            phoneVerified: false,
+            pendingBonus: 0
+          });
+        }
+      } catch (error) {
+        console.error("Auth init error", error);
+      } finally {
+        setIsAuthLoading(false);
+      }
+    };
+
+    initAuth();
+
+    const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (session?.user) {
+        setUser({
+          id: session.user.id,
+          username: session.user.user_metadata?.username || session.user.email?.split('@')[0] || "Collector",
+          email: session.user.email || "",
+          level: 1,
+          balance: 0,
+          phoneVerified: false,
+          pendingBonus: 0
+        });
+      } else {
+        setUser(null);
+      }
+    });
+
+    return () => {
+      authListener.subscription.unsubscribe();
+    };
+  }, []);
+
+  // Load local data (Cart, Collections, Favorites) on mount
+  useEffect(() => {
     const storedFavorites = localStorage.getItem("bc_favorites");
     const storedCollections = localStorage.getItem("bc_collections");
     
-    if (storedUser) setUser(JSON.parse(storedUser));
     if (storedFavorites) setFavorites(JSON.parse(storedFavorites));
     
     if (storedCollections) {
@@ -174,16 +224,21 @@ export function GlobalProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   // --- Auth Actions ---
+  // The login and logout are now handled directly by Supabase in the respective pages,
+  // but we keep these wrapper functions to maintain compatibility with the UI.
   const login = (userData: User) => {
     setUser(userData);
-    localStorage.setItem("bc_user", JSON.stringify(userData));
-    toast.success("Başarıyla giriş yapıldı.");
   };
 
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem("bc_user");
-    toast.info("Çıkış yapıldı.");
+  const logout = async () => {
+    try {
+      await supabase.auth.signOut();
+      setUser(null);
+      toast.info("Çıkış yapıldı.");
+      router.push("/");
+    } catch (error) {
+      toast.error("Çıkış yapılırken bir hata oluştu.");
+    }
   };
 
   const verifyPhone = (code: string) => {
@@ -369,7 +424,7 @@ export function GlobalProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <GlobalContext.Provider value={{
-      user, login, logout, verifyPhone,
+      user, isAuthLoading, login, logout, verifyPhone,
       cart, addToCart, removeFromCart, updateCartQuantity, clearCart, cartTotal,
       isCartOpen, openCart, closeCart,
       favorites, toggleFavorite, isFavorite,

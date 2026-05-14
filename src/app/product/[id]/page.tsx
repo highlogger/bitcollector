@@ -195,13 +195,13 @@ function DirectSaleLayout() {
                     <span className="w-1 h-1 rounded-full bg-[#CCCCCC]"></span>
                     <span className="font-inter font-bold text-xs uppercase tracking-wider text-[#FF6B00]">{PRODUCT.grade}</span>
                  </div>
-                 <h1 className="font-nunito font-black text-4xl text-[#111111] leading-tight mb-2">{PRODUCT.name}</h1>
-                 <p className="font-inter text-[#666666]">{PRODUCT.cardNumber} • {PRODUCT.language}</p>
+                 <h1 className="font-nunito font-black text-3xl sm:text-4xl text-[#111111] leading-tight mb-2 break-words">{PRODUCT.name}</h1>
+                 <p className="font-inter text-[#666666] break-words">{PRODUCT.cardNumber} • {PRODUCT.language}</p>
                </div>
 
                {/* Calm Fixed Pricing */}
                <div className="flex items-end gap-3 sm:gap-4 mb-8">
-                  <span className="font-nunito font-black text-4xl sm:text-5xl text-[#111111]">{PRODUCT.price}</span>
+                  <span className="font-nunito font-black text-3xl sm:text-4xl md:text-5xl text-[#111111] break-all sm:break-normal">{PRODUCT.price}</span>
                   <div className={`flex items-center gap-1 font-inter font-bold text-sm mb-1 sm:mb-2 text-[#4DAD5B]`}>
                     <ArrowUpRight className="w-4 h-4" /> %3.2 (Piyasa Ort.)
                   </div>
@@ -310,7 +310,7 @@ function AuctionLayout() {
                        </div>
                     </div>
                     
-                    <h1 className="font-nunito font-black text-3xl sm:text-4xl text-[#111111] leading-tight mb-2">{PRODUCT.name}</h1>
+                    <h1 className="font-nunito font-black text-2xl sm:text-3xl md:text-4xl text-[#111111] leading-tight mb-2 break-words">{PRODUCT.name}</h1>
                   </div>
 
                   {/* DYNAMIC AUCTION PRICING & CTA */}
@@ -324,7 +324,7 @@ function AuctionLayout() {
                      </div>
                      
                      <div className="relative z-10 flex items-end gap-4 mb-6">
-                        <span className="font-nunito font-black text-4xl sm:text-5xl text-[#111111]">{PRODUCT.price}</span>
+                        <span className="font-nunito font-black text-3xl sm:text-4xl md:text-5xl text-[#111111] break-all sm:break-normal">{PRODUCT.price}</span>
                         <div className="flex flex-col gap-1 mb-2">
                            <span className="font-inter font-bold text-[#666666] text-sm">{BID_HISTORY.length} Teklif</span>
                            <span className={clsx("font-inter font-bold text-[10px] flex items-center gap-1 uppercase tracking-wider", marketData.isPositive ? "text-[#4DAD5B]" : "text-[#E3350D]")}>

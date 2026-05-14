@@ -40,12 +40,12 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative mt-8 mx-4 sm:mx-6 lg:mx-8 rounded-[32px] overflow-hidden bg-[#F5F5F7] min-h-[500px] flex items-center border border-[#EAEAEA]">
         <div className="relative z-10 w-full px-8 md:px-16 py-16 flex flex-col md:flex-row items-center gap-12">
-          <div className="flex-1 max-w-2xl">
-            <h1 className="font-nunito font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#111111] leading-[1.1] tracking-tight mb-4 md:mb-6">
+          <div className="flex-1 max-w-2xl overflow-hidden">
+            <h1 className="font-nunito font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#111111] leading-tight sm:leading-[1.1] tracking-tight mb-4 md:mb-6 break-words">
               Koleksiyonunuzu <br />
               <span className="text-[#FF6B00]">Geleceğe Taşıyın.</span>
             </h1>
-            <p className="font-inter text-lg text-[#666666] mb-10 max-w-xl leading-relaxed">
+            <p className="font-inter text-base sm:text-lg text-[#666666] mb-8 sm:mb-10 max-w-xl leading-relaxed">
               Orijinalliği onaylanmış binlerce nadir kart, kapalı kutu ve koleksiyon ürünü. Güvenle keşfedin, satın alın ve koleksiyonunuzu büyütün.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -63,7 +63,7 @@ export default function Home() {
           </div>
 
           <div className="flex-1 w-full flex justify-center relative perspective-[1000px] mt-8 md:mt-0">
-             <div className="relative w-[240px] sm:w-[320px] aspect-[3/4] premium-shadow rounded-2xl bg-white p-3 sm:p-4 z-20 transform rotate-[-5deg]">
+             <div className="relative w-[200px] sm:w-[280px] lg:w-[320px] aspect-[3/4] premium-shadow rounded-2xl bg-white p-3 sm:p-4 z-20 transform rotate-[-5deg]">
                <div className="w-full h-full relative bg-[#F5F5F7] rounded-xl overflow-hidden flex items-center justify-center">
                  <Image src="https://images.pokemontcg.io/base1/4_hires.png" alt="Charizard" fill className="object-contain p-4 mix-blend-multiply" />
                </div>
@@ -71,7 +71,7 @@ export default function Home() {
                  PSA 10
                </div>
              </div>
-             <div className="absolute top-10 right-0 sm:-right-4 w-[200px] sm:w-[280px] aspect-[3/4] premium-shadow rounded-2xl bg-white p-3 sm:p-4 z-10 transform rotate-[8deg] opacity-60 blur-[1px]">
+             <div className="absolute top-10 -right-4 sm:-right-4 w-[160px] sm:w-[240px] lg:w-[280px] aspect-[3/4] premium-shadow rounded-2xl bg-white p-3 sm:p-4 z-10 transform rotate-[8deg] opacity-60 blur-[1px]">
                <div className="w-full h-full relative bg-[#F5F5F7] rounded-xl overflow-hidden flex items-center justify-center">
                  <Image src="https://images.pokemontcg.io/swsh7/215_hires.png" alt="Umbreon" fill className="object-contain p-4 mix-blend-multiply" />
                </div>
@@ -84,17 +84,17 @@ export default function Home() {
       <MarketTicker />
 
       {/* Trust Guarantees */}
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-6 px-4">
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 px-4">
          {[
            { icon: ShieldCheck, title: "%100 Orijinal", desc: "Uzman onaylı" },
            { icon: CheckCircle2, title: "Güvenli Alışveriş", desc: "Escrow altyapısı" },
            { icon: Star, title: "Dereceli Ürünler", desc: "PSA, BGS, CGC" },
            { icon: Truck, title: "Hızlı Kargo", desc: "Aynı gün gönderim" },
          ].map((item, i) => (
-            <div key={i} className="flex flex-col items-center text-center p-6 bg-[#F5F5F7] rounded-[24px]">
-               <item.icon className="w-6 h-6 text-[#111111] mb-3" strokeWidth={2} />
-               <h4 className="font-nunito font-bold text-[#111111] text-sm mb-1">{item.title}</h4>
-               <p className="font-inter text-xs text-[#666666]">{item.desc}</p>
+            <div key={i} className="flex flex-col items-center text-center p-4 sm:p-6 bg-[#F5F5F7] rounded-[24px]">
+               <item.icon className="w-6 h-6 text-[#111111] mb-2 sm:mb-3" strokeWidth={2} />
+               <h4 className="font-nunito font-bold text-[#111111] text-xs sm:text-sm mb-1">{item.title}</h4>
+               <p className="font-inter text-[10px] sm:text-xs text-[#666666]">{item.desc}</p>
             </div>
          ))}
       </section>

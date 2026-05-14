@@ -6,11 +6,16 @@ import { ArrowRight, Lock, Mail, User, Gift, CheckCircle2, AlertCircle } from "l
 import { useGlobalContext } from "@/context/GlobalContext";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { createClient } from "@/utils/supabase/client";
+import { toast } from "sonner";
 
 export default function RegisterPage() {
-  const { login } = useGlobalContext();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const supabase = createClient();
   const [refCode, setRefCode] = useState("");
   const [refStatus, setRefStatus] = useState<"idle" | "valid" | "invalid">("idle");
 
@@ -26,25 +31,39 @@ export default function RegisterPage() {
     }
   };
 
-  const handleRegister = (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!username || !email || !password) {
+      toast.error("Lütfen tüm zorunlu alanları doldurun.");
+      return;
+    }
+
     setIsLoading(true);
     
-    setTimeout(() => {
-      login({
-        id: "usr_new",
-        username: "NewCollector",
-        email: "new@email.com",
-        level: 1,
-        balance: 0,
-        pendingBonus: refStatus === "valid" ? 10 : 0,
-        phoneVerified: false,
-        referralCode: "MYREF" + Math.floor(1000 + Math.random() * 9000),
-        referralStats: { totalInvited: 0, earned: 0, pending: 0 }
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            username: username,
+            // referral_code: refCode // Can be used by trigger later
+          }
+        }
       });
-      setIsLoading(false);
+
+      if (error) {
+        throw error;
+      }
+
+      toast.success("Hesabınız başarıyla oluşturuldu! Yönlendiriliyorsunuz...");
       router.push("/profile");
-    }, 1500);
+      router.refresh();
+    } catch (error: any) {
+      toast.error(error.message || "Kayıt işlemi başarısız oldu.");
+    } finally {
+      setIsLoading(false);
+    }
   };
   return (
     <div className="flex w-full min-h-screen bg-white">
@@ -116,6 +135,8 @@ export default function RegisterPage() {
                      <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#AAAAAA]" />
                      <input 
                        type="text" 
+                       value={username}
+                       onChange={(e) => setUsername(e.target.value)}
                        placeholder="CollectorName" 
                        className="w-full bg-[#F5F5F7] border border-[#EAEAEA] rounded-2xl py-4 pl-12 pr-4 font-inter text-[#111111] focus:outline-none focus:border-[#FF6B00] focus:bg-white focus:ring-4 focus:ring-[#FF6B00]/10 transition-all"
                      />
@@ -129,6 +150,8 @@ export default function RegisterPage() {
                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#AAAAAA]" />
                      <input 
                        type="email" 
+                       value={email}
+                       onChange={(e) => setEmail(e.target.value)}
                        placeholder="ornek@email.com" 
                        className="w-full bg-[#F5F5F7] border border-[#EAEAEA] rounded-2xl py-4 pl-12 pr-4 font-inter text-[#111111] focus:outline-none focus:border-[#FF6B00] focus:bg-white focus:ring-4 focus:ring-[#FF6B00]/10 transition-all"
                      />
@@ -142,6 +165,8 @@ export default function RegisterPage() {
                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#AAAAAA]" />
                      <input 
                        type="password" 
+                       value={password}
+                       onChange={(e) => setPassword(e.target.value)}
                        placeholder="••••••••" 
                        className="w-full bg-[#F5F5F7] border border-[#EAEAEA] rounded-2xl py-4 pl-12 pr-4 font-inter text-[#111111] focus:outline-none focus:border-[#FF6B00] focus:bg-white focus:ring-4 focus:ring-[#FF6B00]/10 transition-all"
                      />

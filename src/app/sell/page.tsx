@@ -51,12 +51,12 @@ export default function SellPage() {
              Bit Collector Güvencesiyle
            </div>
            
-           <h1 className="font-nunito font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#111111] leading-[1.05] tracking-tight mb-8">
+           <h1 className="font-nunito font-black text-4xl sm:text-5xl md:text-7xl lg:text-8xl text-[#111111] leading-tight sm:leading-[1.05] tracking-tight mb-6 sm:mb-8 break-words max-w-full">
              Koleksiyonunu<br className="hidden md:block"/>
              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#111111] to-[#666666]">Nakit'e Dönüştür.</span>
            </h1>
            
-           <p className="font-inter text-xl text-[#666666] max-w-2xl mb-12 leading-relaxed">
+           <p className="font-inter text-lg sm:text-xl text-[#666666] max-w-2xl mb-10 sm:mb-12 leading-relaxed">
              Değerli kartlarınızı platformumuza satın. Uzman ekspertiz, şeffaf fiyatlandırma ve aynı gün ödeme ayrıcalığıyla koleksiyonunuzun gerçek değerini alın.
            </p>
 
@@ -88,7 +88,7 @@ export default function SellPage() {
               { icon: Package, title: "5. Bize Gönder", desc: "Ücretsiz ve sigortalı kargo koduyla ürününüzü ofisimize kargolayın." },
               { icon: Wallet, title: "6. Ödeme Al", desc: "Fiziksel doğrulama sonrası ödemeniz anında hesabınıza yatsın." }
             ].map((step, i) => (
-              <div key={i} className="flex flex-col items-start p-8 bg-[#F5F5F7] rounded-[32px] border border-[#EAEAEA] hover:bg-white hover:border-[#CCCCCC] hover:premium-shadow transition-all group">
+              <div key={i} className="flex flex-col items-start p-6 sm:p-8 bg-[#F5F5F7] rounded-[32px] border border-[#EAEAEA] hover:bg-white hover:border-[#CCCCCC] hover:premium-shadow transition-all group overflow-hidden break-words">
                  <div className="w-16 h-16 bg-white rounded-[20px] flex items-center justify-center premium-shadow mb-8 border border-[#EAEAEA] group-hover:-translate-y-2 transition-transform duration-300">
                    <step.icon className="w-7 h-7 text-[#111111]" />
                  </div>
@@ -109,10 +109,10 @@ export default function SellPage() {
                   <BadgePercent className="w-4 h-4 text-[#FF6B00]" />
                   <span className="font-inter font-bold text-xs text-[#FF6B00] uppercase tracking-wider">%15 Marketplace Bonusu</span>
                </div>
-               <h2 className="font-nunito font-black text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-8">
-                 Nasıl Ödeme Almak <br/>İstersiniz?
+               <h2 className="font-nunito font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6 sm:mb-8 break-words">
+                 Nasıl Ödeme Almak <br className="hidden sm:block"/>İstersiniz?
                </h2>
-               <p className="font-inter text-[#AAAAAA] text-lg lg:text-xl mb-10 leading-relaxed max-w-lg">
+               <p className="font-inter text-[#AAAAAA] text-base sm:text-lg lg:text-xl mb-8 sm:mb-10 leading-relaxed max-w-lg">
                  İster anında banka hesabınıza nakit EFT alın, isterseniz %15 bonus ile Marketplace kredisi kazanıp koleksiyonunuzu büyütün. Seçim tamamen sizin.
                </p>
                <button className="bg-white hover:bg-[#F5F5F7] text-[#111111] px-8 py-4 rounded-full font-nunito font-bold text-lg transition-colors flex items-center gap-2">
@@ -121,7 +121,7 @@ export default function SellPage() {
             </div>
 
             {/* Interactive Widget Area */}
-            <div className="w-full max-w-lg bg-white rounded-[40px] p-8 lg:p-10 premium-shadow border border-[#EAEAEA] min-h-[500px] flex flex-col justify-center">
+            <div className="w-full max-w-lg bg-white rounded-[40px] p-6 sm:p-8 lg:p-10 premium-shadow border border-[#EAEAEA] min-h-[500px] flex flex-col justify-center overflow-hidden">
                
                {step === 1 && (
                  <div className="flex flex-col gap-6 animate-in fade-in zoom-in duration-300">
@@ -268,25 +268,25 @@ export default function SellPage() {
             <p className="font-inter text-[#666666] text-lg">Pazar yerlerinde alıcı beklemekle veya dolandırıcılık riskiyle uğraşmayın.</p>
          </div>
 
-         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white border border-[#EAEAEA] p-10 rounded-[40px] premium-shadow hover:-translate-y-2 transition-transform duration-300">
+         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div className="bg-white border border-[#EAEAEA] p-6 sm:p-8 md:p-10 rounded-[40px] premium-shadow hover:-translate-y-2 transition-transform duration-300">
                <ShieldCheck className="w-10 h-10 text-[#4DAD5B] mb-6" />
-               <h3 className="font-nunito font-black text-2xl text-[#111111] mb-4">Tam Sigortalı Süreç</h3>
-               <p className="font-inter text-[#666666] leading-relaxed text-lg">
+               <h3 className="font-nunito font-black text-xl sm:text-2xl text-[#111111] mb-4">Tam Sigortalı Süreç</h3>
+               <p className="font-inter text-[#666666] leading-relaxed text-base sm:text-lg">
                  Kargonuzu teslim ettiğiniz andan itibaren ürünleriniz %100 sigortamız altındadır. Hiçbir risk taşımazsınız.
                </p>
             </div>
-            <div className="bg-white border border-[#EAEAEA] p-10 rounded-[40px] premium-shadow hover:-translate-y-2 transition-transform duration-300">
+            <div className="bg-white border border-[#EAEAEA] p-6 sm:p-8 md:p-10 rounded-[40px] premium-shadow hover:-translate-y-2 transition-transform duration-300">
                <Star className="w-10 h-10 text-[#FFB800] fill-[#FFB800] mb-6" />
-               <h3 className="font-nunito font-black text-2xl text-[#111111] mb-4">Uzman Değerlendirme</h3>
-               <p className="font-inter text-[#666666] leading-relaxed text-lg">
+               <h3 className="font-nunito font-black text-xl sm:text-2xl text-[#111111] mb-4">Uzman Değerlendirme</h3>
+               <p className="font-inter text-[#666666] leading-relaxed text-base sm:text-lg">
                  Kartlarınız TCG alanında yılların deneyimine sahip sertifikalı eksperlerimiz tarafından adil bir şekilde puanlanır.
                </p>
             </div>
-            <div className="bg-white border border-[#EAEAEA] p-10 rounded-[40px] premium-shadow hover:-translate-y-2 transition-transform duration-300">
+            <div className="bg-white border border-[#EAEAEA] p-6 sm:p-8 md:p-10 rounded-[40px] premium-shadow hover:-translate-y-2 transition-transform duration-300">
                <Banknote className="w-10 h-10 text-[#111111] mb-6" />
-               <h3 className="font-nunito font-black text-2xl text-[#111111] mb-4">Hızlı ve Şeffaf Ödeme</h3>
-               <p className="font-inter text-[#666666] leading-relaxed text-lg">
+               <h3 className="font-nunito font-black text-xl sm:text-2xl text-[#111111] mb-4">Hızlı ve Şeffaf Ödeme</h3>
+               <p className="font-inter text-[#666666] leading-relaxed text-base sm:text-lg">
                  Kartınız merkezimize ulaşıp onaylandığı gün, ödemeniz hiçbir gizli ücret kesintisi olmadan banka hesabınıza geçer.
                </p>
             </div>

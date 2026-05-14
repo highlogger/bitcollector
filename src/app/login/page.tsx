@@ -6,28 +6,43 @@ import { ArrowRight, Lock, Mail } from "lucide-react";
 import { useGlobalContext } from "@/context/GlobalContext";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { createClient } from "@/utils/supabase/client";
+import { toast } from "sonner";
 
 export default function LoginPage() {
-  const { login } = useGlobalContext();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const supabase = createClient();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!email || !password) {
+      toast.error("Lütfen e-posta ve şifrenizi girin.");
+      return;
+    }
+
     setIsLoading(true);
     
-    // Simulate network delay
-    setTimeout(() => {
-      login({
-        id: "usr_1",
-        username: "CollectorX",
-        email: "ornek@email.com",
-        level: 12,
-        balance: 39700
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
       });
-      setIsLoading(false);
+
+      if (error) {
+        throw error;
+      }
+
+      toast.success("Başarıyla giriş yapıldı!");
       router.push("/profile");
-    }, 1200);
+      router.refresh();
+    } catch (error: any) {
+      toast.error(error.message || "Giriş başarısız. Bilgilerinizi kontrol edin.");
+    } finally {
+      setIsLoading(false);
+    }
   };
   return (
     <div className="flex w-full min-h-screen bg-white">
@@ -98,6 +113,8 @@ export default function LoginPage() {
                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#AAAAAA]" />
                      <input 
                        type="email" 
+                       value={email}
+                       onChange={(e) => setEmail(e.target.value)}
                        placeholder="ornek@email.com" 
                        className="w-full bg-[#F5F5F7] border border-[#EAEAEA] rounded-2xl py-4 pl-12 pr-4 font-inter text-[#111111] focus:outline-none focus:border-[#FF6B00] focus:bg-white focus:ring-4 focus:ring-[#FF6B00]/10 transition-all"
                      />
@@ -113,6 +130,8 @@ export default function LoginPage() {
                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#AAAAAA]" />
                      <input 
                        type="password" 
+                       value={password}
+                       onChange={(e) => setPassword(e.target.value)}
                        placeholder="••••••••" 
                        className="w-full bg-[#F5F5F7] border border-[#EAEAEA] rounded-2xl py-4 pl-12 pr-4 font-inter text-[#111111] focus:outline-none focus:border-[#FF6B00] focus:bg-white focus:ring-4 focus:ring-[#FF6B00]/10 transition-all"
                      />
