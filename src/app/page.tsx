@@ -41,29 +41,29 @@ export default function Home() {
       <section className="relative mt-8 mx-4 sm:mx-6 lg:mx-8 rounded-[32px] overflow-hidden bg-[#F5F5F7] min-h-[500px] flex items-center border border-[#EAEAEA]">
         <div className="relative z-10 w-full px-8 md:px-16 py-16 flex flex-col md:flex-row items-center gap-12">
           <div className="flex-1 max-w-2xl">
-            <h1 className="font-nunito font-black text-5xl md:text-6xl lg:text-7xl text-[#111111] leading-[1.1] tracking-tight mb-6">
+            <h1 className="font-nunito font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#111111] leading-[1.1] tracking-tight mb-4 md:mb-6">
               Koleksiyonunuzu <br />
               <span className="text-[#FF6B00]">Geleceğe Taşıyın.</span>
             </h1>
             <p className="font-inter text-lg text-[#666666] mb-10 max-w-xl leading-relaxed">
               Orijinalliği onaylanmış binlerce nadir kart, kapalı kutu ve koleksiyon ürünü. Güvenle keşfedin, satın alın ve koleksiyonunuzu büyütün.
             </p>
-            <div className="flex overflow-x-auto hide-scrollbar snap-x pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap items-center gap-3">
-              <Link href="/marketplace" className="snap-start shrink-0 bg-[#111111] hover:bg-[#FF6B00] text-white px-8 py-4 rounded-full font-inter font-bold text-[15px] transition-colors flex items-center justify-center gap-2 premium-shadow h-14">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <Link href="/marketplace" className="w-full sm:w-auto shrink-0 bg-[#111111] hover:bg-[#FF6B00] text-white px-8 py-4 rounded-full font-inter font-bold text-[15px] transition-colors flex items-center justify-center gap-2 premium-shadow h-14">
                 Marketplace'e Gir
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/sell" className="snap-start shrink-0 bg-white hover:bg-[#F5F5F7] text-[#111111] border border-[#EAEAEA] premium-shadow px-8 py-4 rounded-full font-inter font-bold text-[15px] transition-colors flex items-center justify-center h-14">
+              <Link href="/sell" className="w-full sm:w-auto shrink-0 bg-white hover:bg-[#F5F5F7] text-[#111111] border border-[#EAEAEA] premium-shadow px-8 py-4 rounded-full font-inter font-bold text-[15px] transition-colors flex items-center justify-center h-14">
                 Bize Sat
               </Link>
-              <Link href="/auctions" className="snap-start shrink-0 bg-transparent hover:bg-white/50 text-[#666666] hover:text-[#111111] px-6 py-4 rounded-full font-inter font-bold text-[15px] transition-colors flex items-center justify-center h-14">
+              <Link href="/auctions" className="w-full sm:w-auto shrink-0 bg-transparent hover:bg-white/50 text-[#666666] hover:text-[#111111] px-6 py-4 rounded-full font-inter font-bold text-[15px] transition-colors flex items-center justify-center h-14">
                 Açık Artırmaları Keşfet
               </Link>
             </div>
           </div>
 
-          <div className="flex-1 w-full flex justify-center relative perspective-[1000px]">
-             <div className="relative w-[320px] aspect-[3/4] premium-shadow rounded-2xl bg-white p-4 z-20 transform rotate-[-5deg]">
+          <div className="flex-1 w-full flex justify-center relative perspective-[1000px] mt-8 md:mt-0">
+             <div className="relative w-[240px] sm:w-[320px] aspect-[3/4] premium-shadow rounded-2xl bg-white p-3 sm:p-4 z-20 transform rotate-[-5deg]">
                <div className="w-full h-full relative bg-[#F5F5F7] rounded-xl overflow-hidden flex items-center justify-center">
                  <Image src="https://images.pokemontcg.io/base1/4_hires.png" alt="Charizard" fill className="object-contain p-4 mix-blend-multiply" />
                </div>
@@ -71,7 +71,7 @@ export default function Home() {
                  PSA 10
                </div>
              </div>
-             <div className="absolute top-10 right-0 w-[280px] aspect-[3/4] premium-shadow rounded-2xl bg-white p-4 z-10 transform rotate-[8deg] opacity-60 blur-[1px]">
+             <div className="absolute top-10 right-0 sm:-right-4 w-[200px] sm:w-[280px] aspect-[3/4] premium-shadow rounded-2xl bg-white p-3 sm:p-4 z-10 transform rotate-[8deg] opacity-60 blur-[1px]">
                <div className="w-full h-full relative bg-[#F5F5F7] rounded-xl overflow-hidden flex items-center justify-center">
                  <Image src="https://images.pokemontcg.io/swsh7/215_hires.png" alt="Umbreon" fill className="object-contain p-4 mix-blend-multiply" />
                </div>
@@ -102,7 +102,7 @@ export default function Home() {
       {/* Popular Categories */}
       <section className="flex flex-col gap-8 px-4">
         <h2 className="font-nunito font-black text-3xl text-[#111111]">Kategoriler</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
            <CategoryCard title="Tekli Kartlar" icon={Layers} href="/marketplace?cat=singles" />
            <CategoryCard title="Dereceli Kartlar" icon={ShieldCheck} href="/marketplace?cat=graded" />
            <CategoryCard title="Elite Trainer Box" icon={PackageOpen} href="/marketplace?cat=etb" />
@@ -122,7 +122,7 @@ export default function Home() {
              Tümünü Gör <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
            </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
            {SEALED_PRODUCTS.map((p, i) => <PokemonCard key={`sealed-${i}`} {...p} />)}
         </div>
       </section>
@@ -138,7 +138,7 @@ export default function Home() {
              Tümünü Gör <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
            </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
            {SINGLE_CARDS.map((p, i) => <PokemonCard key={`single-${i}`} {...p} />)}
         </div>
       </section>
@@ -154,7 +154,7 @@ export default function Home() {
              Tümünü Gör <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
            </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
            {GRADED_CARDS.map((p, i) => <PokemonCard key={`graded-${i}`} {...p} />)}
         </div>
       </section>

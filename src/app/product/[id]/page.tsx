@@ -199,9 +199,9 @@ function DirectSaleLayout() {
                </div>
 
                {/* Calm Fixed Pricing */}
-               <div className="flex items-end gap-4 mb-8">
-                  <span className="font-nunito font-black text-5xl text-[#111111]">{PRODUCT.price}</span>
-                  <div className={`flex items-center gap-1 font-inter font-bold text-sm mb-2 text-[#4DAD5B]`}>
+               <div className="flex items-end gap-3 sm:gap-4 mb-8">
+                  <span className="font-nunito font-black text-4xl sm:text-5xl text-[#111111]">{PRODUCT.price}</span>
+                  <div className={`flex items-center gap-1 font-inter font-bold text-sm mb-1 sm:mb-2 text-[#4DAD5B]`}>
                     <ArrowUpRight className="w-4 h-4" /> %3.2 (Piyasa Ort.)
                   </div>
                </div>
@@ -245,7 +245,7 @@ function DirectSaleLayout() {
       </div>
       
       {/* Mobile Sticky (Direct Sale) */}
-      <div className="md:hidden fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-xl border-t border-[#EAEAEA] p-4 z-50 flex gap-3 pb-safe shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+      <div className="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-xl border-t border-[#EAEAEA] p-4 z-50 flex gap-3 pb-6 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
          <button 
            onClick={handleBuyNow}
            className="flex-1 bg-[#111111] text-white py-3.5 rounded-full font-nunito font-bold text-base premium-shadow flex items-center justify-center gap-2"
@@ -417,7 +417,7 @@ function AuctionLayout() {
       </div>
       
       {/* Mobile Sticky (Auction) - Sticky Bottom CTA */}
-      <div className="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-xl border-t border-[#EAEAEA] p-4 z-50 flex flex-col gap-3 pb-safe shadow-[0_-20px_40px_rgba(0,0,0,0.08)]">
+      <div className="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-xl border-t border-[#EAEAEA] p-4 z-50 flex flex-col gap-3 pb-6 shadow-[0_-20px_40px_rgba(0,0,0,0.08)]">
          <div className="flex items-center justify-between px-1">
             <span className="font-inter text-xs font-bold text-[#666666] uppercase tracking-wider">Güncel Fiyat</span>
             <span className="font-nunito font-black text-xl text-[#111111]">{PRODUCT.price}</span>

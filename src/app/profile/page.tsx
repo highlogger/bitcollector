@@ -131,7 +131,7 @@ export default function ProfilePage() {
          </div>
 
          {/* STAT CARDS */}
-         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-10">
             <div className="bg-white rounded-[24px] p-6 border border-[#EAEAEA] flex flex-col">
                <Package className="w-6 h-6 text-[#AAAAAA] mb-4" />
                <span className="font-nunito font-black text-2xl text-[#111111] mb-1">12</span>
@@ -143,7 +143,7 @@ export default function ProfilePage() {
                <span className="font-nunito font-black text-2xl text-[#111111] mb-1">{collections.length}</span>
                <span className="font-inter text-[#666666] text-xs font-bold uppercase tracking-wider">Klasör (Binder)</span>
             </div>
-            <div className="bg-white rounded-[24px] p-6 border border-[#EAEAEA] flex flex-col">
+            <div className="bg-white rounded-[24px] p-6 border border-[#EAEAEA] flex flex-col col-span-2 sm:col-span-1">
                <TrendingUp className="w-6 h-6 text-[#AAAAAA] mb-4" />
                <span className="font-nunito font-black text-2xl text-[#111111] mb-1">Hesaplanıyor</span>
                <span className="font-inter text-[#666666] text-xs font-bold uppercase tracking-wider">Koleksiyon Değeri</span>
@@ -153,7 +153,7 @@ export default function ProfilePage() {
          {/* MAIN TAB SYSTEM */}
          <div className="bg-white rounded-[32px] border border-[#EAEAEA] min-h-[500px] flex flex-col overflow-hidden">
             {/* Tab Headers */}
-            <div className="flex items-center gap-8 px-8 border-b border-[#EAEAEA] overflow-x-auto hide-scrollbar">
+            <div className="flex items-center gap-6 sm:gap-8 px-4 sm:px-8 border-b border-[#EAEAEA] overflow-x-auto hide-scrollbar">
                {[
                  { id: "orders", icon: Package, label: "Aktif Siparişler" },
                  { id: "collections", icon: BookOpen, label: "Koleksiyonlarım" },
@@ -176,7 +176,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Tab Contents */}
-            <div className="p-8">
+            <div className="p-4 sm:p-8">
                
                {/* 1. ORDERS TAB */}
                {activeTab === 'orders' && (
@@ -225,7 +225,7 @@ export default function ProfilePage() {
                          Koleksiyonları Yönet
                        </Link>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                        {collections.length > 0 ? collections.map((col) => {
                           const Icon = TYPE_ICONS[col.type || "Mixed"] || LayoutGrid;
                           return (
@@ -386,12 +386,12 @@ export default function ProfilePage() {
       {selectedOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setSelectedOrder(null)}></div>
-          <div className="relative bg-white rounded-[32px] w-full max-w-lg premium-shadow overflow-hidden animate-fade-in flex flex-col">
+          <div className="relative bg-white rounded-[32px] w-[95vw] max-w-lg premium-shadow overflow-hidden animate-fade-in flex flex-col max-h-[90vh]">
              <div className="flex items-center justify-between p-6 border-b border-[#EAEAEA] bg-[#FAFAFA]">
                 <h3 className="font-nunito font-black text-2xl text-[#111111]">Sipariş Detayı</h3>
                 <button onClick={() => setSelectedOrder(null)} className="text-[#AAAAAA] hover:text-[#111111] transition-colors">Kapat</button>
              </div>
-             <div className="p-6 flex flex-col gap-6">
+             <div className="p-4 sm:p-6 flex flex-col gap-6 overflow-y-auto">
                 <div className="flex justify-between items-start">
                    <div className="flex flex-col">
                       <span className="font-inter text-[#666666] text-xs font-bold uppercase tracking-wider mb-1">Sipariş No</span>
@@ -453,7 +453,7 @@ export default function ProfilePage() {
       {isVerifyModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setIsVerifyModalOpen(false)}></div>
-          <div className="relative bg-white rounded-[32px] w-full max-w-md premium-shadow overflow-hidden animate-fade-in flex flex-col p-8">
+          <div className="relative bg-white rounded-[32px] w-[95vw] max-w-md premium-shadow overflow-hidden animate-fade-in flex flex-col p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
              
              <div className="flex flex-col items-center text-center mb-8">
                 <div className="w-16 h-16 bg-[#F5F5F7] rounded-full flex items-center justify-center mb-4">

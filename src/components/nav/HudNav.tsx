@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingBag, Bell, User, Search, Tag, LogOut, Settings, Heart, Package, BookOpen, Check } from "lucide-react";
+import { ShoppingBag, Bell, User, Search, Tag, LogOut, Settings, Heart, Package, BookOpen, Check, Menu, X } from "lucide-react";
 import clsx from "clsx";
 import { useGlobalContext } from "@/context/GlobalContext";
 
@@ -22,6 +22,7 @@ export function HudNav() {
   
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
   const dropdownRef = useRef<HTMLDivElement>(null);
   const notifRef = useRef<HTMLDivElement>(null);
@@ -54,6 +55,16 @@ export function HudNav() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+    return () => { document.body.style.overflow = "auto"; };
+  }, [isMobileMenuOpen]);
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 pointer-events-none px-4 sm:px-6 lg:px-8 pt-4">
@@ -140,7 +151,7 @@ export function HudNav() {
           </div>
 
           {/* Right Side Tools & Auth */}
-          <div className="flex items-center gap-4 relative z-10">
+          <div className="flex items-center gap-2 sm:gap-4 relative z-10">
             {/* Search */}
             <div className="hidden md:flex items-center bg-[#F5F5F7] border border-[#EAEAEA] rounded-full px-4 py-2 group hover:bg-white hover:border-[#CCCCCC] transition-colors focus-within:border-[#111111] focus-within:bg-white">
               <Search className="w-4 h-4 text-[#666666] group-focus-within:text-[#111111] transition-colors" />
@@ -153,7 +164,7 @@ export function HudNav() {
 
             {/* Icons (Only if logged in) */}
             {isLoggedIn && (
-              <div className="flex items-center gap-1 border-r border-[#EAEAEA] pr-4">
+              <div className="flex items-center gap-1 lg:border-r border-[#EAEAEA] lg:pr-4">
                 
                 {/* Cart Button */}
                 <button 
@@ -327,9 +338,89 @@ export function HudNav() {
                 </AnimatePresence>
               </div>
             )}
+
+            {/* Mobile Menu Toggle */}
+            <div className="flex lg:hidden items-center border-l border-[#EAEAEA] pl-2 sm:pl-4">
+               <button 
+                 onClick={() => setIsMobileMenuOpen(true)}
+                 className="p-2 rounded-full hover:bg-[#F5F5F7] transition-colors"
+               >
+                  <Menu className="w-5 h-5 text-[#111111]" />
+               </button>
+            </div>
+
           </div>
         </div>
       </div>
+
+      {/* MOBILE FULL-SCREEN MENU */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-white pointer-events-auto flex flex-col"
+          >
+             <div className="flex justify-between items-center px-6 py-5 border-b border-[#EAEAEA]">
+                <span className="font-nunito font-black text-xl text-[#111111]">Menü</span>
+                <button 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="p-2 bg-[#F5F5F7] rounded-full text-[#111111]"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+             </div>
+             
+             <div className="flex flex-col p-6 gap-6 overflow-y-auto">
+                {/* Search */}
+                <div className="flex items-center bg-[#F5F5F7] border border-[#EAEAEA] rounded-xl px-4 py-3 w-full">
+                  <Search className="w-5 h-5 text-[#666666]" />
+                  <input 
+                    type="text" 
+                    placeholder="Arama yapın..." 
+                    className="bg-transparent border-none outline-none ml-3 text-base font-inter text-[#111111] placeholder-[#AAAAAA] w-full"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  {NAV_ITEMS.map((item) => (
+                    <Link 
+                      key={item.path}
+                      href={item.path}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={clsx(
+                        "font-nunito font-bold text-xl py-4 border-b border-[#F5F5F7]",
+                        pathname === item.path ? "text-[#FF6B00]" : "text-[#111111]"
+                      )}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+
+                {!isLoggedIn && (
+                  <div className="flex flex-col gap-3 mt-4">
+                    <Link 
+                      href="/login" 
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="w-full text-center py-4 bg-[#F5F5F7] rounded-xl font-nunito font-bold text-[#111111]"
+                    >
+                      Giriş Yap
+                    </Link>
+                    <Link 
+                      href="/register" 
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="w-full text-center py-4 bg-[#111111] text-white rounded-xl font-nunito font-bold"
+                    >
+                      Kayıt Ol
+                    </Link>
+                  </div>
+                )}
+             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

@@ -228,8 +228,8 @@ export default function Marketplace() {
       </div>
 
       {/* 2. Sticky Horizontal Filter Bar */}
-      <div className="sticky top-[88px] z-40 bg-white/80 backdrop-blur-xl border-b border-[#EAEAEA] py-3 px-4 sm:px-6 lg:px-8 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-        <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="sticky top-[88px] z-40 bg-white/80 backdrop-blur-xl border-b border-[#EAEAEA] py-3 px-4 sm:px-6 lg:px-8 shadow-[0_4px_20px_rgba(0,0,0,0.02)] overflow-x-auto hide-scrollbar">
+        <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 w-max md:w-auto min-w-full">
            
            {/* Filters Group */}
            <div className="flex flex-wrap items-center gap-2">
@@ -269,7 +269,7 @@ export default function Marketplace() {
            </div>
 
            {/* Sorting */}
-           <div className="flex items-center gap-3 shrink-0 ml-auto">
+           <div className="flex items-center gap-3 shrink-0 mt-2 md:mt-0 md:ml-auto w-full md:w-auto justify-between md:justify-end border-t border-[#EAEAEA] md:border-t-0 pt-3 md:pt-0">
               <span className="font-inter text-xs text-[#666666]"><span className="font-bold text-[#111111]">{filteredCards.length}</span> Ürün</span>
               <GenericDropdown 
                 title="Sırala" 
@@ -284,8 +284,8 @@ export default function Marketplace() {
       </div>
 
       {/* 3. Massive Product Grid */}
-      <div className="max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8">
-         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 justify-items-center">
+      <div className="max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-6 justify-items-center">
            {filteredCards.length > 0 ? filteredCards.map((card, i) => (
              <PokemonCard key={i} {...card} />
            )) : (

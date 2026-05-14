@@ -81,7 +81,7 @@ export default function AuctionsPage() {
               </div>
               <h1 className="font-nunito font-black text-4xl text-[#111111]">Canlı Açık Artırmalar</h1>
             </div>
-            <p className="font-inter text-[#666666] text-lg pl-14">
+            <p className="font-inter text-[#666666] text-base sm:text-lg pl-0 sm:pl-14 mt-2 sm:mt-0">
               Nadir kartlar ve kapalı kutular için teklif verin. Şu an <span className="font-bold text-[#111111]">{filteredAndSortedData.length}</span> müzayede listeleniyor.
             </p>
          </div>

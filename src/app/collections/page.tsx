@@ -43,7 +43,7 @@ export default function CollectionsPage() {
              </div>
              <h1 className="font-nunito font-black text-4xl text-[#111111]">Koleksiyonlarım</h1>
            </div>
-           <p className="font-inter text-[#666666] text-lg pl-16">
+           <p className="font-inter text-[#666666] text-base sm:text-lg pl-0 sm:pl-16 mt-2 sm:mt-0">
              Dijital binder'larınızı yönetin. Toplam <span className="font-bold text-[#111111]">{totalCards}</span> kart koleksiyonunuzda bulunuyor.
            </p>
         </div>
